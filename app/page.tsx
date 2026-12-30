@@ -1,5 +1,5 @@
-import ZoomPortfolio from "@/components/zoom/ZoomPortfolio";
+import WorldPortfolio from "@/components/world/WorldPortfolio";
 
 export default function Home() {
-  return <ZoomPortfolio />;
+  return <WorldPortfolio />;
 }
