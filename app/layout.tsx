@@ -1,31 +1,22 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Libre_Baskerville, Inter, Space_Mono } from "next/font/google";
+import { Fraunces, Space_Grotesk, Space_Mono } from "next/font/google";
 import "./globals.css";
 import CustomCursor from "@/components/layout/CustomCursor";
 import Loader from "@/components/layout/Loader";
 import { profile } from "@/lib/data";
 
-const displaySerif = Playfair_Display({
+// One expressive editorial serif carries both the name and every section
+// heading — distinctive at large sizes, used sparingly rather than mixed
+// with a second serif family.
+const fraunces = Fraunces({
   variable: "--font-display-serif",
   subsets: ["latin"],
   style: ["normal", "italic"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
-// Used only for Jithin's name (hero headline + loader). A different
-// family from the section-heading serif (Playfair Display), set in
-// mixed case rather than full caps — a lowercase "j" (dot + descender)
-// always reads unambiguously — on a single line, sized to fit the
-// viewport with margin to spare rather than filling it edge to edge.
-const displayName = Libre_Baskerville({
-  variable: "--font-name-serif",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const inter = Inter({
+const spaceGrotesk = Space_Grotesk({
   variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
@@ -98,7 +89,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${displaySerif.variable} ${displayName.variable} ${inter.variable} ${spaceMono.variable} h-full`}
+      className={`${fraunces.variable} ${spaceGrotesk.variable} ${spaceMono.variable} h-full`}
     >
       <body className="min-h-full bg-ink text-paper antialiased">
         <script

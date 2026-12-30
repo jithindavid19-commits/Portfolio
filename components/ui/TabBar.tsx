@@ -51,8 +51,7 @@ export default function TabBar<T extends string>({
             {isActive && (
               <motion.span
                 layoutId={layoutId}
-                className="absolute inset-0 rounded-full"
-                style={{ backgroundImage: "var(--gradient-holo)" }}
+                className="absolute inset-0 rounded-full bg-accent"
                 transition={{ type: "spring", stiffness: 320, damping: 32 }}
               />
             )}

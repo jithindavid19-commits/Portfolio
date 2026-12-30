@@ -49,6 +49,47 @@ export const certifications = [
   "Meta Blueprint Digital Marketing Associate Certification",
 ];
 
+// Real employment history, pulled verbatim from JITHIN_GEORGE_CV.pdf —
+// company, role, dates and every achievement bullet exactly as written
+// there. Nothing invented, nothing rounded differently.
+export const experience = [
+  {
+    role: "Marketing Executive",
+    company: "Qyuki (Remote)",
+    period: "March 2024 – present",
+    bullets: [
+      "Managed 8–12 client accounts per campaign cycle, consistently achieving 100% delivery KPIs through proactive scheduling and strategic follow-ups.",
+      "Grew the partner database from 300 to 450+ contacts, contributing to a 25% increase in partnership opportunities through consultative outreach.",
+      "Delivered 4 end-to-end campaigns, managing the customer journey from initial brief to final execution while maintaining a high standard of client service.",
+      "Used Excel, Trello, and Canva to track KPIs, coordinate deliverables, and present tailored marketing solutions to clients.",
+    ],
+  },
+  {
+    role: "Influencer Marketing",
+    company: "Tring",
+    period: "Jul 2022 – Apr 2023",
+    bullets: [
+      "Managed influencer onboarding and contracts for 10+ creators per campaign, tracking timelines and deliverables using Excel.",
+      "Built and maintained an Excel-based database of 500+ creators, improving brand–creator matching and campaign readiness.",
+      "Executed 3+ influencer marketing campaigns in collaboration with brand and operations teams using Canva.",
+      "Conducted content research and trend analysis using Perplexity to support campaign planning and execution.",
+      "Analyzed influencer performance across 60+ posts, tracking reach, impressions, and engagement using Excel and platform analytics to identify high-performing creators for repeat collaborations.",
+    ],
+  },
+  {
+    role: "Talent Management",
+    company: "Aspiring Productions (Reality Show)",
+    period: "May 2022 – Dec 2022",
+    bullets: [
+      "Sourced and managed 300+ talents via Facebook, Instagram, and YouTube, tracking details and application status in Excel.",
+      "Executed online auditions for 250+ participants, recording scores, feedback, and shortlisting decisions in structured Excel sheets.",
+      "Collaborated with 4–6 production team members to coordinate audition schedules and availability using Excel.",
+      "Designed an effective system that improved audition efficiency and evaluation quality for shortlisting final participants.",
+      "Introduced a centralized Excel tracking system, reducing turnaround time by 40% and streamlining audition operations.",
+    ],
+  },
+];
+
 export const skills = {
   eyebrow: "What I Do",
   categories: [

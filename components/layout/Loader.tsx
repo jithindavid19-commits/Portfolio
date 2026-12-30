@@ -26,7 +26,7 @@ export default function Loader() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          className="theme-inverted fixed inset-0 z-[100] flex flex-col items-center justify-center bg-ink"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-ink"
           exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
           transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
         >
@@ -48,7 +48,7 @@ export default function Loader() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-            className="font-name font-bold text-3xl leading-normal tracking-normal text-paper md:text-4xl"
+            className="font-display text-3xl font-medium leading-normal tracking-normal text-paper md:text-4xl"
           >
             Jithin George
           </motion.p>
