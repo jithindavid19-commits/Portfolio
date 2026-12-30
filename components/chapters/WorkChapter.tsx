@@ -5,7 +5,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { caseStudies } from "@/lib/data";
 import { Reveal } from "@/components/ui/Reveal";
 import Frame from "@/components/ui/Frame";
-import SectionBackground from "@/components/ui/SectionBackground";
+import ChapterHeader from "@/components/ui/ChapterHeader";
+import TabBar, { type TabDef } from "@/components/ui/TabBar";
 
 // Matched by stage index rather than label text, since both case
 // studies follow the same brief -> approach -> selection -> deal-making
@@ -17,26 +18,26 @@ const STAGE_ICONS: ReactNode[] = [
   <path key="deal" d="m8 12 2.5 2.5L16 9M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0Z" />,
 ];
 
-export default function CaseStudy() {
+export default function WorkChapter() {
   const [activeCase, setActiveCase] = useState(0);
   const [openStage, setOpenStage] = useState(0);
   const study = caseStudies[activeCase];
   const pdf = study.assets.find((a) => a.type === "pdf");
   const images = study.assets.filter((a) => a.type === "image");
 
-  function selectCase(i: number) {
+  const tabs: TabDef<string>[] = caseStudies.map((c, i) => ({
+    key: c.slug,
+    label: `${String(i + 1).padStart(2, "0")} · ${c.title.split(" × ")[0]}`,
+  }));
+
+  function selectCase(slug: string) {
+    const i = caseStudies.findIndex((c) => c.slug === slug);
     setActiveCase(i);
     setOpenStage(0);
   }
 
   return (
-    <div
-      id="work"
-      className={`theme-${study.slug} relative overflow-hidden border-t border-ink-line bg-ink-raised py-24 transition-colors duration-700 md:py-36`}
-    >
-      <SectionBackground src="/assets/backgrounds/analytics-dashboard.jpg" opacity={60} />
-      <div className="pointer-events-none absolute inset-0 bg-ink-raised/25 transition-colors duration-700" aria-hidden />
-
+    <div className={`theme-${study.slug} relative min-h-full w-full bg-ink py-20 transition-colors duration-700 md:py-28`}>
       {/* A different "world" per campaign — eleve's telecom signal rings
           vs. Magnifly's dance-ribbon sweep, crossfaded on switch so
           picking the other tab feels like stepping somewhere new. */}
@@ -96,14 +97,13 @@ export default function CaseStudy() {
         )}
       </AnimatePresence>
 
-      <div className="relative mx-auto max-w-7xl px-6 md:px-10">
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-6">
+      <div className="relative mx-auto max-w-6xl px-6 md:px-10">
+        <ChapterHeader index="03" eyebrow="How I Think" />
+
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-6">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent transition-colors duration-700">
-              How I Think
-            </p>
             <Reveal>
-              <h2 className="mt-4 max-w-2xl font-display text-3xl leading-[1.15] tracking-tight text-paper md:text-4xl">
+              <h2 className="max-w-2xl font-display text-2xl leading-[1.2] tracking-tight text-paper md:text-4xl">
                 {study.tagline}
               </h2>
             </Reveal>
@@ -115,7 +115,7 @@ export default function CaseStudy() {
                 href={pdf.path}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2 bg-accent px-5 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-ink transition-[background-color,transform] duration-700 hover:scale-[1.03]"
+                className="mt-5 inline-flex items-center gap-2 rounded-full px-5 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-ink transition-transform duration-300 hover:scale-[1.03] [background-image:var(--gradient-holo)]"
                 data-cursor="magnetic"
               >
                 Open Full Campaign PDF ↗
@@ -123,32 +123,7 @@ export default function CaseStudy() {
             )}
           </div>
 
-          <div className="flex gap-2">
-            {caseStudies.map((c, i) => (
-              <motion.button
-                key={c.slug}
-                onClick={() => selectCase(i)}
-                whileTap={{ scale: 0.94 }}
-                className={`relative overflow-hidden border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors duration-700 ${
-                  activeCase === i
-                    ? "border-accent text-ink"
-                    : "border-ink-line text-paper-dim hover:border-paper-dim hover:text-paper"
-                }`}
-                data-cursor="magnetic"
-              >
-                {activeCase === i && (
-                  <motion.span
-                    layoutId="case-tab-bg"
-                    className="absolute inset-0 bg-accent"
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                  />
-                )}
-                <span className="relative">
-                  {String(i + 1).padStart(2, "0")} · {c.title.split(" × ")[0]}
-                </span>
-              </motion.button>
-            ))}
-          </div>
+          <TabBar tabs={tabs} active={study.slug} onChange={selectCase} layoutId="work-tabs" />
         </div>
 
         <AnimatePresence mode="wait">
@@ -158,12 +133,7 @@ export default function CaseStudy() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="mt-6 rounded-sm bg-ink-raised/90 p-6 backdrop-blur-sm transition-colors duration-700 md:p-10"
-            style={{
-              backgroundImage:
-                "linear-gradient(color-mix(in srgb, var(--color-paper) 4%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--color-paper) 4%, transparent) 1px, transparent 1px)",
-              backgroundSize: "40px 40px",
-            }}
+            className="glass-panel mt-6 rounded-2xl p-6 transition-colors duration-700 md:p-10"
           >
             <div className="divide-y divide-ink-line border-y border-ink-line">
               {study.stages.map((stage, i) => {
@@ -173,7 +143,7 @@ export default function CaseStudy() {
                     <motion.button
                       onClick={() => setOpenStage(isOpen ? -1 : i)}
                       whileTap={{ scale: 0.99 }}
-                      className="flex w-full items-center justify-between gap-6 py-6 text-left"
+                      className="flex w-full items-center justify-between gap-6 py-5 text-left"
                       aria-expanded={isOpen}
                     >
                       <span className="flex items-center gap-5">
@@ -194,7 +164,7 @@ export default function CaseStudy() {
                         >
                           {STAGE_ICONS[i % STAGE_ICONS.length]}
                         </svg>
-                        <span className="font-display text-xl text-paper md:text-2xl">
+                        <span className="font-display text-lg text-paper md:text-2xl">
                           {stage.label}
                         </span>
                       </span>
@@ -233,7 +203,7 @@ export default function CaseStudy() {
             </div>
 
             {study.creatorGroups && (
-              <Reveal className="mt-12">
+              <Reveal className="mt-10">
                 <h3 className="mb-6 font-mono text-[11px] uppercase tracking-[0.2em] text-paper-dim">
                   Recommended Creators
                 </h3>
@@ -266,11 +236,11 @@ export default function CaseStudy() {
             )}
 
             {study.costTable && (
-              <Reveal className="mt-12">
+              <Reveal className="mt-10">
                 <h3 className="mb-6 font-mono text-[11px] uppercase tracking-[0.2em] text-paper-dim">
                   Estimated Commercials
                 </h3>
-                <div className="overflow-x-auto border border-ink-line">
+                <div className="overflow-x-auto rounded-xl border border-ink-line">
                   <table className="w-full min-w-[480px] border-collapse text-left">
                     <thead>
                       <tr className="border-b border-ink-line">
@@ -310,7 +280,7 @@ export default function CaseStudy() {
             )}
 
             {(pdf || images.length > 0) && (
-              <div className="mt-12">
+              <div className="mt-10">
                 <div className="mb-5 flex items-center justify-between">
                   <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-paper-dim">
                     Assignment Deck
@@ -336,7 +306,7 @@ export default function CaseStudy() {
                         alt={`${study.title}: ${asset.label}`}
                         label={asset.label}
                         index={String(i + 1).padStart(2, "0")}
-                        className="aspect-[4/3] w-[280px] shrink-0 md:w-[340px]"
+                        className="aspect-[4/3] w-[280px] shrink-0 rounded-xl md:w-[340px]"
                       />
                     ))}
                   </div>

@@ -1,49 +1,79 @@
 @import "tailwindcss";
 
-/* Cool ice-blue editorial theme — pairs with the navy/sky-blue accent
- * used on the name. Token names are kept as-is for minimal churn across
- * components — "ink" means the background surface and "paper" means the
- * foreground/text, i.e. the roles read inverted from a literal reading
- * of the names in this light build of the theme. */
+/* Holographic / iridescent theme — a deep near-black "void" base (slight
+ * violet undertone) with glassy translucent panels, and an accent hue that
+ * shifts per chapter (teal → violet → magenta → pink → sky → rose) via the
+ * same scoped-class mechanism the per-campaign Work theme already used.
+ * Token names are kept as-is for minimal churn across components — "ink"
+ * is the background surface, "paper" is the foreground/text. */
 :root {
-  --color-ink: #e7edf6;
-  --color-ink-raised: #d3e0f0;
-  --color-ink-line: #a9c1de;
-  --color-paper: #0f2138;
-  --color-paper-dim: #4d6480;
-  --color-accent: #2f6fed;
-  --color-accent-dim: #1a3f91;
+  --color-ink: #0b0714;
+  --color-ink-raised: #150c26;
+  --color-ink-line: #3a2a5c;
+  --color-paper: #f6f3ff;
+  --color-paper-dim: #b3a6d9;
+  --color-accent: #8b5cf6;
+  --color-accent-dim: #5b3aa8;
+
+  /* The signature holographic sweep — used sparingly, for the name,
+   * the chapter progress rail and a couple of hero-level flourishes. */
+  --gradient-holo: linear-gradient(120deg, #22d3ee, #8b5cf6 45%, #f472b6 85%);
+  --gradient-holo-soft: linear-gradient(120deg, color-mix(in srgb, #22d3ee 55%, transparent), color-mix(in srgb, #8b5cf6 55%, transparent) 45%, color-mix(in srgb, #f472b6 55%, transparent) 85%);
 }
 
-/* Deep navy counterpart, used on select sections (Hero, Music, Contact)
- * for tonal rhythm against the ice-blue sections — same token names,
- * roles flipped back so every existing bg-ink/text-paper/etc. class
- * re-themes automatically within this scope. */
-.theme-inverted {
-  --color-ink: #0a1830;
-  --color-ink-raised: #11253f;
-  --color-ink-line: #24406a;
-  --color-paper: #eaf1fb;
-  --color-paper-dim: #93aed0;
-  --color-accent: #4f8dfd;
-  --color-accent-dim: #a8c8ff;
+/* Per-chapter accent shift — paging from one chapter to the next re-themes
+ * the accent (and the glass border tint) to that chapter's own hue, so the
+ * holographic sweep genuinely continues across the whole page rather than
+ * repeating one color seven times. Base ink/paper tokens stay fixed so
+ * contrast guarantees never change chapter to chapter. */
+.chapter-hero {
+  --color-accent: #8b5cf6;
+  --color-accent-dim: #5b3aa8;
+  --color-ink-line: #3a2a5c;
+}
+.chapter-about {
+  --color-accent: #22d3ee;
+  --color-accent-dim: #0e7490;
+  --color-ink-line: #214a57;
+}
+.chapter-skills {
+  --color-accent: #2dd4bf;
+  --color-accent-dim: #0f766e;
+  --color-ink-line: #1f4a44;
+}
+.chapter-work {
+  --color-accent: #d946ef;
+  --color-accent-dim: #86198f;
+  --color-ink-line: #4a1f52;
+}
+.chapter-insights {
+  --color-accent: #38bdf8;
+  --color-accent-dim: #0369a1;
+  --color-ink-line: #1c4257;
+}
+.chapter-creative {
+  --color-accent: #f472b6;
+  --color-accent-dim: #9d174d;
+  --color-ink-line: #522038;
+}
+.chapter-contact {
+  --color-accent: #a855f7;
+  --color-accent-dim: #6b21a8;
+  --color-ink-line: #3d2458;
 }
 
-/* Per-campaign "world" shift inside the Work section — switching the
- * active case study re-themes the accent (and the ink-line/ink-raised
- * warmth) to that brand's own mood, so picking the other campaign
- * genuinely feels like stepping into a different project rather than
- * just swapping text. Only the accent-driven tokens change; ink/paper
- * base tokens stay put so body text keeps its contrast guarantees. */
+/* Per-campaign "world" shift inside the Work chapter — switching the
+ * active case study re-themes the accent further still, nested inside
+ * chapter-work's own magenta default. */
 .theme-eleve {
-  --color-accent: #d1461f;
-  --color-accent-dim: #8f2c11;
-  --color-ink-line: #dbb49e;
+  --color-accent: #fb923c;
+  --color-accent-dim: #9a3412;
+  --color-ink-line: #4a331f;
 }
 .theme-magnifly {
-  --color-accent: #b62dbf;
-  --color-accent-dim: #6f1c77;
-  --color-ink-line: #ddb3e2;
+  --color-accent: #e879f9;
+  --color-accent-dim: #86198f;
+  --color-ink-line: #4a1f52;
 }
 
 @theme inline {
@@ -62,6 +92,7 @@
 
   --animate-marquee: marquee 28s linear infinite;
   --animate-eq: eq 1.1s ease-in-out infinite;
+  --animate-holo-drift: holo-drift 18s ease-in-out infinite;
 }
 
 @keyframes marquee {
@@ -83,9 +114,19 @@
   }
 }
 
+@keyframes holo-drift {
+  0%,
+  100% {
+    transform: translate(-5%, -5%) scale(1);
+  }
+  50% {
+    transform: translate(5%, 5%) scale(1.15);
+  }
+}
+
 html {
   background: var(--color-ink);
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {
@@ -94,6 +135,7 @@ body {
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
 }
 
 ::selection {
@@ -109,15 +151,14 @@ body {
 /* Custom scrollbar — desktop only, kept subtle */
 @media (min-width: 768px) {
   ::-webkit-scrollbar {
-    width: 10px;
+    width: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--color-ink);
+    background: transparent;
   }
   ::-webkit-scrollbar-thumb {
     background: var(--color-paper-dim);
     border-radius: 999px;
-    border: 2px solid var(--color-ink);
   }
   ::-webkit-scrollbar-thumb:hover {
     background: var(--color-accent);
@@ -130,7 +171,7 @@ body {
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.05;
+  opacity: 0.045;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -164,6 +205,25 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* The signature gradient-text treatment — used on the name and a few
+ * chapter headlines. */
+.text-holo {
+  background-image: var(--gradient-holo);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glass panel — the recurring card surface across every chapter: a
+ * translucent dark fill, backdrop blur, and a faint gradient-tinted
+ * border that still reads as "glass" rather than a flat box. */
+.glass-panel {
+  background: color-mix(in srgb, var(--color-ink-raised) 55%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 35%, var(--color-ink-line));
 }
 
 @media (prefers-reduced-motion: reduce) {

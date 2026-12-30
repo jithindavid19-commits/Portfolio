@@ -1,25 +1,22 @@
-import Hero from "@/components/sections/Hero";
-import StatBand from "@/components/sections/StatBand";
-import About from "@/components/sections/About";
-import Skills from "@/components/sections/Skills";
-import CaseStudy from "@/components/sections/CaseStudy";
-import InstagramInsights from "@/components/sections/InstagramInsights";
-import Photography from "@/components/sections/Photography";
-import Music from "@/components/sections/Music";
-import Contact from "@/components/sections/Contact";
+import ChapterPager from "@/components/pager/ChapterPager";
+import HeroChapter from "@/components/chapters/HeroChapter";
+import AboutChapter from "@/components/chapters/AboutChapter";
+import SkillsChapter from "@/components/chapters/SkillsChapter";
+import WorkChapter from "@/components/chapters/WorkChapter";
+import InsightsChapter from "@/components/chapters/InsightsChapter";
+import CreativeChapter from "@/components/chapters/CreativeChapter";
+import ContactChapter from "@/components/chapters/ContactChapter";
+
+const chapters = [
+  { id: "hero", label: "Intro", index: "00", content: <HeroChapter /> },
+  { id: "about", label: "About", index: "01", content: <AboutChapter /> },
+  { id: "skills", label: "Skills", index: "02", content: <SkillsChapter /> },
+  { id: "work", label: "Work", index: "03", content: <WorkChapter /> },
+  { id: "insights", label: "Insights", index: "04", content: <InsightsChapter /> },
+  { id: "creative", label: "Creative", index: "05", content: <CreativeChapter /> },
+  { id: "contact", label: "Contact", index: "06", content: <ContactChapter /> },
+];
 
 export default function Home() {
-  return (
-    <>
-      <Hero />
-      <StatBand />
-      <About />
-      <Skills />
-      <CaseStudy />
-      <InstagramInsights />
-      <Photography />
-      <Music />
-      <Contact />
-    </>
-  );
+  return <ChapterPager chapters={chapters} />;
 }
